@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贪吃蛇大作战</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <aside class="side">
+      <section class="panel title-panel">
+        <h1>贪吃蛇大作战</h1>
+        <p>选个模式，按方向键开吃，轻松上手！</p>
+      </section>
+
+      <section class="panel mode-panel">
+        <div class="mode-list">
+          <button class="mode-btn active" data-mode="classic">经典</button>
+          <button class="mode-btn" data-mode="maze">迷宫</button>
+          <button class="mode-btn" data-mode="rainbow">彩虹</button>
+          <button class="mode-btn" data-mode="speed">极速</button>
+        </div>
+        <p class="mode-desc" id="modeDesc"></p>
+      </section>
+
+      <div class="control-grid">
+        <button id="startButton" class="action-btn">开始</button>
+        <button id="pauseButton" class="action-btn">暂停</button>
+        <button id="resetButton" class="action-btn">重新开始</button>
+      </div>
+
+      <div class="control-grid">
+        <button id="rulesButton" class="action-btn alt">玩法说明</button>
+      </div>
+
+      <p class="tips">方向键移动，P 暂停，C 断尾逃生；不同颜色食物有不同效果。</p>
+    </aside>
+
+    <section class="panel game-panel">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="440" height="440" aria-label="贪吃蛇游戏画布"></canvas>
+      </div>
+      <div class="status-bar">
+        <div class="status-item">分数: <span id="scoreValue">0</span></div>
+        <div class="status-item">等级: <span id="levelValue">1</span></div>
+        <div class="status-item">模式: <span id="modeLabel">经典</span></div>
+        <div class="status-item">连击: <span id="comboValue">x1</span></div>
+      </div>
+      <div class="buff-bar" id="buffBar"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="rulesModal" hidden>
+    <div class="modal">
+      <h2>玩法说明</h2>
+      <h3>操作方式</h3>
+      <ul class="rule-list">
+        <li>方向键控制移动，P 键暂停 / 继续。</li>
+        <li>连续吃普通食物触发连击，分数倍率随之提升。</li>
+        <li>危急时按 C 断尾逃生：舍弃蛇尾化作食物，以分数换生机。</li>
+      </ul>
+      <h3>模式介绍</h3>
+      <ul class="rule-list">
+        <li><b>经典</b>：边界即墙壁，撞墙或撞到自己都会结束。</li>
+        <li><b>迷宫</b>：地图随机生成墙体，需要小心规划路线。</li>
+        <li><b>彩虹</b>：蛇身随时间流转出多彩颜色，规则与经典相同。</li>
+        <li><b>极速</b>：移动节奏更快，更考验反应与预判。</li>
+      </ul>
+      <h3>特殊食物</h3>
+      <ul class="rule-list">
+        <li><b>粉色</b>普通食物，吃下得分。</li>
+        <li><b>蓝色</b>护盾，可挡下一次致命碰撞。</li>
+        <li><b>绿色</b>穿墙，短时间内自由穿梭边界与迷宫。</li>
+        <li><b>金色</b>复活，本局死亡后可原地重来一次。</li>
+      </ul>
+      <button id="closeRules" class="action-btn">关闭</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
